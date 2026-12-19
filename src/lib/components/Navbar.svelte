@@ -6,7 +6,7 @@
 <nav class="navbar">
 	<a class="brand" href="#inicio" use:smoothScroll={{ duration: 1100 }}>Jaime Quilodran</a>
 	<div class="links">
-		<a href="#projects" use:smoothScroll={{ duration: 700 }}>Proyectos</a>
+		<a href="#proyectos" use:smoothScroll={{ duration: 700 }}>Proyectos</a>
 		<a href="#perfil" use:smoothScroll={{ duration: 700 }}>Perfil</a>
 
 		{#if showContact}

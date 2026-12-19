@@ -1,37 +1,34 @@
 export function revealOnScroll(node: HTMLElement) {
-	const reducedMotion = window.matchMedia('prefers-reduced-motion: reduce');
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-	if(!('intersectionObserver' in window) || reducedMotion.matches) return;
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
 
-	let animation: Animation | undefined;
+  function reveal() {
+    node.removeAttribute("data-reveal-pending");
+  }
 
-	const observer = new IntersectionObserver (
-		([entry]) => {
-			if (!entry?.isIntersecting) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry) return;
 
-			observer.unobserve(node);
+    if (entry.isIntersecting || node.matches(":focus-within")) {
+      reveal();
+    } else if (entry.boundingClientRect.top >= window.innerHeight) {
+      node.setAttribute("data-reveal-pending", "");
+    }
+  });
 
-			if(reducedMotion.matches || node.matches(':focus-within')) return;
+  if (node.getBoundingClientRect().top >= window.innerHeight) {
+    node.setAttribute("data-reveal-pending", "");
+  }
 
-			animation = node.animate (
-				[
-					{ opacity: 0.65, transform: 'translateY(20px)'},
-					{ opacity: 1, transform: 'translateY(0)'}
-				 ],
-				 {
-					duration: 550,
-					easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
- 				 } 
- 				)
-			},
-			{ threshold: 0.12 }
-		)
-	observer.observe(node)
+  node.addEventListener("focusin", reveal);
+  observer.observe(node);
 
-	return {
-		destroy() {
-			observer.disconnect()
-			animation?.cancel()
-		}
-	}
+  return {
+    destroy() {
+      observer.disconnect();
+      node.removeEventListener("focusin", reveal);
+      reveal();
+    },
+  };
 }

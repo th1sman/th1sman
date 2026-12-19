@@ -1,26 +1,53 @@
 <script lang="ts">
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
 	import { projects } from '#lib/content/portfolio';
-	import { revealOnScroll } from '#lib/actions/revealOnScroll';
 </script>
 
-<section id="projects" class="section" use:revealOnScroll>
-	<h2 id="titulo-proyectos">Proyectos seleccionados</h2>
+<section id="proyectos" class="section work" aria-labelledby="titulo-proyectos">
+  <header class="work-header">
+    <h2 id="titulo-proyectos">Experiencia profesional</h2>
+  </header>
 
-	<div class="projects">
-		{#each projects as project (project.title)}
-		<ProjectCard {project} />	
-		{/each}		
-	</div>
+  <div class="projects">
+    {#each projects as project, index (project.title)}
+      <div class="project-item">
+        <ProjectCard {project} reverse={index % 2} />
+      </div>
+    {/each}
+  </div>
 </section>
 
-
 <style>
- .projects {
+
+  .work {
+     width: min(92rem, calc(100% - 2rem));
+  margin-inline: auto;
+  }
+
+
+  .work-header {
   display: grid;
-  grid-template-columns: minmax(0, 2fr);
+  gap: 5rem 2rem;
+  margin-block-end: clamp(2rem, 5vw, 4rem);
+}
+
+.work-header h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.work-header p {
+  max-width: 32ch;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 3rem);
 }
 
 @media (min-width: 52rem) {
@@ -28,9 +55,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-item:nth-child(2n) {
-    margin-block-start: clamp(2rem, 6vw, 5rem);
+  .projects > :nth-child(even) {
+    margin-block-start: clamp(2.5rem, 6vw, 6rem);
   }
-}
+} 
 
  </style>

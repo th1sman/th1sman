@@ -33,14 +33,13 @@
         onpause={() => (playing = false)}>
     </video>
     <div class="hero-content">
-        <p class="eyebrow">Jaime Quilodrán - Consultor DevSecOps Senior</p> 
+        <p class="eyebrow">Jaime Quilodrán - Vulnerability Analyst</p> 
 
 <h1 id="titulo">
-    Despliegues seguros, servicios que se recuperan
+   Evaluación de vulnerabilidades web para pymes en Chile
 </h1>
 <p class="intro muted">
-    Automatizo controles de seguridad en CI/CD y ayudo a operar plataformas
-    cloud que los equipos puedan desplegar, monitorear y recuperar
+    Detecta, prioriza y corrige: seguridad web sin tecnicismos ni costos de una gran consultora.
 </p>
 <a href="#proyectos" class="cta">Ver proyectos <span aria-hidden="true">↓</span></a>
 </div>
@@ -49,14 +48,14 @@
 <style>
 	.hero {
 		position: relative;
-        isolation: isolate;
-        display: grid;
-        align-items: center;
-        min-height: 82svh;
-        padding: clamp(1.25rem, 5vw, 5rem);
-        padding-block-end: max(5rem, 8svh);
-        overflow: hidden;
-        background: var(--background, #11131d);
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: 82svh;
+    padding: clamp(1.25rem, 5vw, 5rem);
+    padding-block-end: max(5rem, 8svh);
+    overflow: hidden;
+    background: var(--background, #11131d);
 	}
 
     .hero-video {
